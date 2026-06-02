@@ -1,0 +1,10 @@
+[project]
+name = "python-synth-life"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "loguru>=0.7.3",
+    "pydantic-ai-slim[openai]>=1.102.0",
+]
