@@ -26,14 +26,15 @@ This project solves the common problem of LLM hallucinations in programmatic wor
 ## Installation & Usage
 
 1. Clone the repository and navigate to the directory.
-2. Install the required Python dependencies:
+2. Install the required Python dependencies using uv lib:
    ```bash
-   pip install pydantic pydantic-ai loguru asyncio
+   uv sync
+   ```
 3. Ensure Ollama is running in the background:
 ```bash
 ollama serve
 ```
 4. Run the simulation:
 ```bash
-python main.py
+python virtual_life_state_machine.py
 ```
