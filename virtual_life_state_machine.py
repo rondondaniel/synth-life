@@ -8,7 +8,7 @@ from pydantic_ai.output import NativeOutput
 from pydantic_ai.providers.ollama import OllamaProvider
 
 
-class PetDecision(BaseModel):
+class VirtualLifeDecision(BaseModel):
     reasoning: str = Field(
         ..., 
         description="A 1-2 sentence explanation of the pet's biological or emotional state based on the current time and state."
@@ -64,12 +64,12 @@ model = OllamaModel(
 )
 agent = Agent(
     model,
-    output_type=NativeOutput(PetDecision),
+    output_type=NativeOutput(VirtualLifeDecision),
     system_prompt=system_instructions,
     retries=10
 )
 
-class VirtualPetStateMachine:
+class VirtualLifeStateMachine:
     """
     A state machine representing the logic flow of a virtual pet
     based on the provided diagram.
@@ -208,7 +208,7 @@ class VirtualPetStateMachine:
             }
         }
 
-async def run_simulation(pet_fsm) -> None:
+async def run_simulation(life_fsm) -> None:
     hour = 7 # Start at 7:00 AM
     days_to_simulate = 1
     total_hours = days_to_simulate * 24
@@ -219,7 +219,7 @@ async def run_simulation(pet_fsm) -> None:
     while current_hour_count < total_hours:
         logger.success("\n======= NEW RUN =======\n")
         time_str = f"{hour:02d}:00"
-        current_state = State(**pet_fsm.get_state())
+        current_state = State(**life_fsm.get_state())
         
         logger.info(f"""
                     \n--- | Time: {time_str} 
@@ -250,7 +250,7 @@ async def run_simulation(pet_fsm) -> None:
                     \n--- Agent Reasoning: {decision.reasoning} ---
                     \n--- Trigger Selected: '{decision.trigger}' ---\n""")
 
-        success = pet_fsm.trigger(decision.trigger)
+        success = life_fsm.trigger(decision.trigger)
         if not success:
             logger.warning("\n-- Agent hallucinated an invalid trigger. ---\n")
         
@@ -265,5 +265,5 @@ async def run_simulation(pet_fsm) -> None:
 
 # Example usage:
 if __name__ == "__main__":
-    pet = VirtualPetStateMachine()
-    asyncio.run(run_simulation(pet))
+    life = VirtualLifeStateMachine()
+    asyncio.run(run_simulation(life))
